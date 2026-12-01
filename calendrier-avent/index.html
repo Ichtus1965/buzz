@@ -327,6 +327,7 @@ dialog::backdrop{background:rgba(2,10,14,.72)}
         <label for="fOrga">Organisation<input id="fOrga" autocomplete="organization"></label>
       </div>
       <label class="consent" for="fConsent"><input id="fConsent" type="checkbox" required> J'accepte d'être recontacté(e) par Appreciative Inquiry France. Mes données ne servent qu'à cela et ne sont jamais cédées.</label>
+      <p class="hint" style="margin:0">Responsable du traitement : Positive Transformation SAS (Appreciative Inquiry France), 45 rue Vauban, 49000 Angers. Vos données sont conservées trois ans au plus. Pour y accéder, les rectifier ou les supprimer : contact@appreciative-inquiry.fr.</p>
       <div><button class="btn btn-or" type="submit">Je m'inscris</button></div>
       <p class="status" id="fStatus" role="status"></p>
       <div id="fFallback" hidden>
@@ -398,10 +399,10 @@ dialog::backdrop{background:rgba(2,10,14,.72)}
 
 <script>
 /* ======================= Réglages ======================= */
-const PAGE_URL = "";            /* adresse publique de cette page sur votre site, ex. "https://www.appreciative-inquiry.fr/calendrier-avent" */
+const PAGE_URL = "https://www.appreciative-inquiry.fr/calendrier-avent";            /* adresse publique de cette page sur votre site, ex. "https://www.appreciative-inquiry.fr/calendrier-avent" */
 const FRAMED = (()=>{try{return window.self!==window.top}catch(e){return true}})();
 const SHARE_URL = PAGE_URL || (FRAMED && document.referrer ? document.referrer : location.href);
-const API_BASE = "";            /* adresse du serveur collectif une fois hébergé, ex. "https://monserveur.app/api" */
+const API_BASE = "https://www.appreciative-inquiry.fr/_functions";            /* adresse du serveur collectif une fois hébergé, ex. "https://monserveur.app/api" */
 const YEAR = 2026;
 const LS = "avent-transfo-2026-v2";
 
@@ -569,17 +570,17 @@ const Shared={mode:"local",counts:{q:{},d:{}},orgs:[],participants:0,listeners:[
   async saveActions(){
     const q=Object.keys(S.q).filter(k=>S.q[k]).map(Number),d=Object.keys(S.d).filter(k=>S.d[k]).map(Number);
     if(this.mode==="artifact"){try{await this.db.doc("actions/"+this.id).set({q,d});return true}catch(e){return false}}
-    if(this.mode==="api"){try{await fetch(API_BASE+"/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:S.uid,q,d})});this.pollApi();return true}catch(e){return false}}
+    if(this.mode==="api"){try{await fetch(API_BASE+"/action",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({uid:S.uid,q,d})});this.pollApi();return true}catch(e){return false}}
     return false;
   },
   async saveOrg(org){
     if(this.mode==="artifact"){try{await this.db.doc("participants/"+this.id).set({org});return true}catch(e){return false}}
-    if(this.mode==="api"){try{const r=await fetch(API_BASE+"/org",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:S.uid,org})});this.pollApi();return r.ok}catch(e){return false}}
+    if(this.mode==="api"){try{const r=await fetch(API_BASE+"/org",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({uid:S.uid,org})});this.pollApi();return r.ok}catch(e){return false}}
     return false;
   },
   async register(data){
     if(this.mode==="artifact"){try{await this.db.doc("inscriptions/"+this.id).set(data);return true}catch(e){return false}}
-    if(this.mode==="api"){try{const r=await fetch(API_BASE+"/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({uid:S.uid},data))});return r.ok}catch(e){return false}}
+    if(this.mode==="api"){try{const r=await fetch(API_BASE+"/inscription",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(Object.assign({uid:S.uid},data))});return r.ok}catch(e){return false}}
     return false;
   }
 };
